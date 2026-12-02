@@ -266,7 +266,8 @@ void MemoryPool::_AddHeap(unsigned int heapId, unsigned int size)
 {
 	if (!g_heaps.initialized)
 		return;
-	if (g_heaps.lastHeap >= 30)
+	int count = g_heaps.lastHeap;
+	if (count >= 30)
 		return;
 	// Heap 0 is the default heap: only its size is configurable.
 	if (heapId == 0)
@@ -283,10 +284,10 @@ void MemoryPool::_AddHeap(unsigned int heapId, unsigned int size)
 			return;
 		}
 	}
-	HeapEntry *entry = &g_heaps.entries[g_heaps.lastHeap];
+	HeapEntry *entry = &g_heaps.entries[count];
 	entry->size = size;
 	entry->id = heapId;
-	g_heaps.lastHeap++;
+	g_heaps.lastHeap = count + 1;
 	entry->next = *bucket;
 	*bucket = entry;
 }
