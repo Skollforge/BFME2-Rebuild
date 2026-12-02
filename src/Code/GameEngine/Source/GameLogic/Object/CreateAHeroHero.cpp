@@ -520,6 +520,34 @@ UnsignedInt CreateAHeroData::GetStatValue(const NameKeyType *nameKeyType)
 // FUNCTION: BFME2 0x00408C11 size=1489 name=?DoXfer@CreateAHeroHero@@QAEXAAVXfer@@@Z evidence=N:ledger
 
 // FUNCTION: BFME2 0x004091F9 size=140 name=?Reset@CreateAHeroHero@@QAEXXZ evidence=N:ledger
+void CreateAHeroHero::Reset()
+{
+	// Callers reset whatever slot they hold, which may be empty.
+	if (this == NULL)
+		return;
+	m_id = INVALID_ID;
+	m_name.clear();
+	m_heroClass = 0;
+	m_heroSubclass = 0;
+	m_bling.clear();
+	m_priorBling.clear();
+	m_red = -1;
+	m_green = 0xFF707070;
+	m_blue = -1;
+	m_state38 = 0x2FF;
+	m_buttonList.clear();
+	m_isDefault = FALSE;
+	m_fileName.clear();
+	m_map50.clear();
+	m_earnedAwards.clear();
+	m_inXfer = FALSE;
+	m_updateAwards = FALSE;
+	m_blingIds.clear();
+	m_savedCrc = 0;
+	m_portraitImage = NULL;
+	m_buttonImage = NULL;
+}
+
 
 // FUNCTION: BFME2 0x00409285 size=206 name=??1CreateAHeroData@@UAE@XZ evidence=N:ledger
 
