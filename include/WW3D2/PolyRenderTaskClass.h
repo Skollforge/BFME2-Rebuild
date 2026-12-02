@@ -4,16 +4,18 @@
 // Target facts: the constructor 0x00143890 stores the renderer at +0 and the
 // mesh at +4, clears the next link at +8 and adds a reference to the mesh;
 // the destructor 0x001438B0 releases the mesh. DX8TextureCategoryClass::
-// Add_Render_Task 0x00144BD0 allocates one from a pool and pushes it on the
+// Add_Render_Task 0x00144BD0 allocates one from its pool (0x00DF367C) and pushes it on the
 // category's list (+0x38). SIZE 0xC.
 #pragma once
 #ifndef BFME2_POLYRENDERTASKCLASS_H
 #define BFME2_POLYRENDERTASKCLASS_H
 
+#include "WWLib/mempool.h"
+
 class DX8PolygonRendererClass;
 class MeshClass;
 
-class PolyRenderTaskClass
+class PolyRenderTaskClass : public AutoPoolClass<PolyRenderTaskClass, 256>
 {
 public:
 	PolyRenderTaskClass(DX8PolygonRendererClass *renderer, MeshClass *mesh);	// 0x00143890

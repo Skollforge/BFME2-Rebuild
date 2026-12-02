@@ -31,6 +31,9 @@
 #include "WW3D2/DX8Caps.h"
 #include "WWLib/mempool_block.h"
 
+// Render tasks are queued and freed every frame, so they come from a pool (retail 0x00DF367C).
+DEFINE_AUTO_POOL(PolyRenderTaskClass, 256);
+
 // The visible and delayed lists share this task pool (retail 0x00DF3690).
 DEFINE_AUTO_POOL(MatPassTaskClass, 256);
 
@@ -282,6 +285,15 @@ DX8TextureCategoryClass::~DX8TextureCategoryClass(void)
 }
 
 // FUNCTION: BFME2 0x00144BD0 size=88 name=?Add_Render_Task@DX8TextureCategoryClass@@QAEXPAVDX8PolygonRendererClass@@PAVMeshClass@@@Z evidence=N:ledger tier=A
+void DX8TextureCategoryClass::Add_Render_Task(DX8PolygonRendererClass *renderer, MeshClass *mesh)
+{
+	PolyRenderTaskClass *task = new PolyRenderTaskClass(renderer, mesh);
+	task->Set_Next_Visible(RenderTaskHead);
+	RenderTaskHead = task;
+
+	Container->Add_Visible_Texture_Category(this, Pass);
+}
+
 
 // FUNCTION: BFME2 0x00144C30 size=115 name=?Remove_Texture_Category@DX8FVFCategoryContainer@@QAEXPAVDX8TextureCategoryClass@@@Z evidence=N:ledger tier=A
 void DX8FVFCategoryContainer::Remove_Texture_Category(DX8TextureCategoryClass *tex_category)
