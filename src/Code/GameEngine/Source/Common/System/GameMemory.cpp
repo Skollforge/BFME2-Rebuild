@@ -286,9 +286,10 @@ void MemoryPool::_AddHeap(unsigned int heapId, unsigned int size)
 	}
 	HeapEntry *entry = &g_heaps.entries[count];
 	entry->size = size;
-	entry->next = *bucket;
+	HeapEntry *head = *bucket;
 	entry->id = heapId;
 	g_heaps.lastHeap = count + 1;
+	entry->next = head;
 	*bucket = entry;
 }
 
